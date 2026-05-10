@@ -1,5 +1,5 @@
 My sonar token: 
-sqp_f3923d4c81ae38c92bc56b78d43ac088c1ae85f8
+token1
 
 Sonar run:
 Go to sonar folder -> bin -> macosx-universal-64 ->
@@ -9,4 +9,4 @@ localhost:9000
 mvn clean verify sonar:sonar \
   -Dsonar.projectKey=task-management \
   -Dsonar.host.url=http://localhost:9000 \
-  -Dsonar.login=sqp_f3923d4c81ae38c92bc56b78d43ac088c1ae85f8
+  -Dsonar.login=token1
