@@ -1,0 +1,28 @@
+# Run SonarQube in Docker
+docker run -d --name sonarqube -p 9000:9000 sonarqube
+
+# Run Sonar Scanner
+./mvnw sonar:sonar \
+  -Dsonar.projectKey=task-management \
+  -Dsonar.host.url=http://localhost:9000 \
+  -Dsonar.login=your_sonar_token
+
+# Sonar manual commands:
+
+cd macosx-universal-64
+./sonar.sh start
+./sonar.sh stop
+./sonar.sh restart
+./sonar.sh status
+./mvnw sonar:sonar \
+  -Dsonar.projectKey=task-management \
+  -Dsonar.host.url=http://localhost:9000 \
+  -Dsonar.login=<your_token>
+
+
+Docker compose commands:
+docker-compose up -d (background)
+docker-compose up (foreground)
+docker-compose down
+docker-compose stop
+docker-compose rm

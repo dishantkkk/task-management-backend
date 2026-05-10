@@ -1,0 +1,96 @@
+## 🗂️ Task Management Backend - Feature Summary
+
+---
+
+### ✅ Current Features
+
+#### 🔐 Authentication & Authorization
+
+* JWT-based login with username/password
+* Role-based access control (USER, ADMIN)
+* Secure Spring Security setup (Spring Security 6)
+
+#### 📋 Task Management
+
+* Create, read, update, delete (CRUD) for tasks
+* Tasks include title, description, due date, and completed flag
+* Toggle `flag/unflag` functionality for completion status
+* Inline task view with delete and flag/unflag options
+* Tasks assigned to specific users with `userId`, `userName`, and `userRole`
+
+#### ⚙️ Backend Technology Stack
+
+* Spring Boot 3.5
+* Spring Security 6
+* Spring Data JPA with MySQL
+* Redis for distributed locking
+* Docker Compose setup
+
+#### 📅 Scheduled Jobs
+
+* Tasks auto-closed when due date is passed
+* Spring Scheduler with Cron (every 5 min)
+* ShedLock with Redis for safe distributed locking
+* `SchedulerLog` entity to persist task closure attempts (with timestamps, system name, status)
+
+#### 🔌 Kafka Integration
+
+* Kafka producer for task creation events
+* Kafka Avro serialization
+* Schema Registry integration
+* Sample data ingestion via Avro file
+
+#### 🧠 Observability & Monitoring
+
+* Spring Boot Actuator enabled
+
+  * `/actuator/health`
+  * Kafka, DB, Redis health checks
+* Pretty JSON logs via `logstash-logback-encoder`
+* SonarQube integration (code quality analysis)
+* JaCoCo test coverage support
+
+#### 🐳 Dockerized Services (via Docker Compose)
+
+* Zookeeper
+* Kafka
+* Schema Registry
+* Redis
+* (MySQL assumed to be local or can be added easily)
+
+---
+
+### 🔧 Planned / Future Enhancements
+
+#### 🧠 Feature Enhancements
+
+* Add task priority (`HIGH`, `MEDIUM`, `LOW`)
+* Support comments/notes on tasks
+* Task categories or labels (e.g., "Personal", "Work")
+* Overdue task alerts (email or dashboard notification)
+* Audit logs for task updates/deletions
+* Admin APIs for managing users and tasks
+* Paginated task APIs with sorting and filtering
+
+#### 🔐 Security & Performance
+
+* Rate limiting for login and task creation
+* API versioning (`/v1`, `/v2`)
+* Validation improvements and XSS prevention
+* Unit and integration test coverage expansion
+
+#### 🚀 DevOps & CI/CD
+
+* Add MySQL to Docker Compose (for full local setup)
+* Create `Dockerfile` for backend containerization
+* GitHub Actions/Jenkins pipeline for CI/CD
+
+  * Build → Test → Sonar → Deploy
+* Kubernetes YAMLs or Helm chart for deployment
+
+#### 📊 Observability & Metrics
+
+* OpenTelemetry or Prometheus + Grafana setup
+* Custom application metrics (e.g., # tasks closed daily)
+
+---

@@ -1,0 +1,146 @@
+🐳 Kafka + Docker Cheat Sheet
+
+⚙️ Startup & Container Management
+
+# Start Kafka stack
+docker-compose up -d
+
+# Stop Kafka stack
+docker-compose down -v
+
+# View Kafka logs
+docker logs -f kafka
+
+# Shell into Kafka container
+docker exec -it kafka bash
+
+---
+
+📦 Topic Management
+# List all topics
+docker exec -it kafka kafka-topics --bootstrap-server localhost:9092 --list
+
+# Create a topic
+docker exec -it kafka kafka-topics \
+  --bootstrap-server localhost:9092 \
+  --create --topic task-topic \
+  --partitions 1 --replication-factor 1
+
+# Delete a topic
+docker exec -it kafka kafka-topics \
+  --bootstrap-server localhost:9092 \
+  --delete --topic my-topic
+
+# Describe a topic
+docker exec -it kafka kafka-topics \
+  --bootstrap-server localhost:9092 \
+  --describe --topic task-topic
+
+---
+
+📨 Produce Messages
+# Start producer and type messages manually
+docker exec -it kafka kafka-console-producer \
+  --broker-list localhost:9092 \
+  --topic my-topic
+
+---
+
+📬 Consume Messages
+# Consume from beginning
+docker exec -it kafka kafka-console-consumer \
+  --bootstrap-server localhost:9092 \
+  --topic my-topic \
+  --from-beginning
+
+# Consume latest messages
+docker exec -it kafka kafka-console-consumer \
+  --bootstrap-server localhost:9092 \
+  --topic my-topic
+
+---
+
+👥 Consumer Groups
+
+# List all consumer groups
+docker exec -it kafka kafka-consumer-groups \
+  --bootstrap-server localhost:9092 \
+  --list
+
+# Describe a consumer group
+docker exec -it kafka kafka-consumer-groups \
+  --bootstrap-server localhost:9092 \
+  --describe --group my-group
+
+---
+
+🧪 Schema Registry (running on port `8081`)
+# Check if Schema Registry is running
+curl http://localhost:8081
+
+# List all schemas
+curl http://localhost:8081/subjects
+
+# Get latest version of a schema
+curl http://localhost:8081/subjects/task-topic/versions/latest
+
+---
+## 🧾 Advanced Utilities
+# Show Kafka API versions supported
+docker exec -it kafka kafka-api-versions --bootstrap-server localhost:9092
+---
+
+* Replace `my-topic` or `my-group` with your actual topic/group name.
+* `localhost:9092` works because you've exposed Kafka to the host machine.
+* docker ps
+* Use `docker ps` to check container names like `kafka`, `zookeeper`, `schema-registry`.
+* For Avro support, use `kafka-avro-console-producer` & `kafka-avro-console-consumer` (from full Confluent CLI container).
+
+
+---
+
+# Produce Avro messages using kafka-avro-console-producer
+docker exec -it kafka kafka-avro-console-producer \
+  --broker-list localhost:9092 \
+  --topic avro-topic \
+  --property schema.registry.url=http://schema-registry:8081 \
+  --property value.schema='{"type":"record","name":"User","fields":[{"name":"name","type":"string"},{"name":"age","type":"int"}]}'
+
+
+# Consume Avro messages using kafka-avro-console-consumer
+docker exec -it kafka kafka-avro-console-consumer \
+  --bootstrap-server localhost:9092 \
+  --topic avro-topic \
+  --from-beginning \
+  --property schema.registry.url=http://schema-registry:8081
+
+# Delete schema (optional and irreversible)
+curl -X DELETE http://localhost:8081/subjects/avro-topic-value
+
+
+docker cp TaskEvent.avsc kafka:/tmp/user.avsc
+
+docker exec -it kafka kafka-avro-console-producer \
+  --broker-list localhost:9092 \
+  --topic task-topic \
+  --property schema.registry.url=http://schema-registry:8081 \
+  --property value.schema="$(cat /tmp/user.avsc)"
+
+
+docker exec -it schema-registry kafka-avro-console-producer \
+--broker-list kafka:29092 \
+--topic task-topic \
+--property schema.registry.url=http://localhost:8081 \
+--property value.schema='{
+"type":"record",
+"name":"TaskEventSchema",
+"namespace":"com.example.kafka.avro",
+"fields":[
+{"name":"title","type":{"type":"string","avro.java.string":"String"}},
+{"name":"description","type":{"type":"string","avro.java.string":"String"}},
+{"name":"dueDate","type":{"type":"string","avro.java.string":"String"}},
+{"name":"userId","type":"long"},
+{"name":"userName","type":{"type":"string","avro.java.string":"String"}},
+{"name":"userRole","type":{"type":"string","avro.java.string":"String"}}
+]
+}'
