@@ -189,3 +189,18 @@ Dishant Kushwaha
 © 2025
 
 ---
+## Configuration
+
+Set these environment variables before running:
+
+- `DB_PASSWORD`: MySQL password (`DB_USERNAME` defaults to `taskuser`)
+- `JWT_SECRET`: signing key, at least 32 characters
+- `MAIL_USERNAME`, `MAIL_PASSWORD`: Gmail address and app password for verification emails
+
+On Kubernetes, put them in a secret the deployment reads:
+
+```bash
+kubectl create secret generic task-management-secrets \
+  --from-literal=DB_PASSWORD=... --from-literal=JWT_SECRET=... \
+  --from-literal=MAIL_USERNAME=... --from-literal=MAIL_PASSWORD=...
+```

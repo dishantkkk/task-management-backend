@@ -6,8 +6,8 @@ spring:
     name: task-management
   datasource:
     url: ${DATABASE_URL:jdbc:mysql://<mac_ip>:3306/task_db}
-    username: taskuser
-    password: taskpass
+    username: ${DB_USERNAME:taskuser}
+    password: ${DB_PASSWORD}
     driver: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:
@@ -32,8 +32,8 @@ spring:
   mail:
     host: smtp.gmail.com
     port: 587
-    username: your-email@gmail.com
-    password: your-app-password
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
     properties:
       mail:
         smtp:
@@ -82,5 +82,5 @@ scheduler:
   cron: "0 0 * * * *"
 
 jwt:
-  secret: averysecuresecretkeyformyjwtapp1234567890
+  secret: ${JWT_SECRET}
   expiration: 36000000  # 10 hours in ms
